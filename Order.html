@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CACAOTÉ | Admin Dashboard - Orders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #faf8f6;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background-color: #547792;
+      color: white;
+      padding: 20px;
+      position: fixed;
+      width: 230px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      color: white;
+      display: block;
+      text-decoration: none;
+      padding: 10px 15px;
+      margin: 6px 0;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #94B4C1;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease;
+    }
+
+    .navbar {
+      background-color: #94B4C1;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background-color: white;
+    }
+
+    th {
+      background-color: #f7f3ef;
+    }
+
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .status-pending {
+      background-color: #ffe8a1;
+      color: #8a6d3b;
+    }
+
+    .status-delivered {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .status-cancelled {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 200px;
+      }
+      .main-content {
+        margin-left: 210px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 0;
+        width: 230px;
+        height: 100%;
+        z-index: 1050;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+
+      .toggle-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .table thead {
+        display: none;
+      }
+
+      .table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 10px;
+      }
+
+      .table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h3>CACAOTÉ</h3>
+    <a href="3B.html">Dashboard</a>
+    <a href="Orders.html" class="active">Orders</a>
+    <a href="Customers.html">Customers</a>
+    <a href="Report.html">Reports</a>
+    <a href="Settings.html">Settings</a>
+    <a href="logout.html" class="text-danger">Logout</a>
+  </div>
+
+  <!-- Toggle Button for Mobile -->
+  <nav class="navbar navbar-light shadow-sm d-md-none px-3">
+    <button class="btn btn-dark toggle-btn" id="toggleBtn">☰ Menu</button>
+    <span class="fw-bold">CACAOTÉ Admin</span>
+  </nav>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">CACAOTÉ Admin</a>
+      <span class="text-muted">Reports & Analytics</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+  
+
+    <!-- Filter Section -->
+    <div class="card mb-4 p-3">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Date Range</label>
+          <input type="date" class="form-control" id="fromDate">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">&nbsp;</label>
+          <input type="date" class="form-control" id="toDate">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Order Status</label>
+          <select class="form-select" id="statusFilter">
+            <option value="">All</option>
+            <option>Pending</option>
+            <option>Preparing</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Payment</label>
+          <select class="form-select" id="paymentFilter">
+            <option value="">All</option>
+            <option>Paid</option>
+            <option>COD</option>
+            <option>Pending</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card p-3 mb-4">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer Name</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Order Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orderTable">
+            <tr>
+              <td>#1023</td>
+              <td>Riya Sharma</td>
+              <td>3 Items</td>
+              <td>₹450</td>
+              <td><span class="badge bg-success">Paid</span></td>
+              <td><span class="status-badge status-preparing">Preparing</span></td>
+              <td>2025-10-25</td>
+              <td>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderModal" onclick="viewOrder('Riya Sharma')">View</button>
+                <button class="btn btn-sm btn-success">Mark Delivered</button>
+                <button class="btn btn-sm btn-danger">Cancel</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#1024</td>
+              <td>Arjun Patel</td>
+              <td>1 Item</td>
+              <td>₹150</td>
+              <td><span class="badge bg-warning text-dark">Pending</span></td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+              <td>2025-10-26</td>
+              <td>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderModal" onclick="viewOrder('Arjun Patel')">View</button>
+                <button class="btn btn-sm btn-success">Mark Preparing</button>
+                <button class="btn btn-sm btn-danger">Cancel</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#1025</td>
+              <td>Neha Verma</td>
+              <td>5 Items</td>
+              <td>₹820</td>
+              <td><span class="badge bg-success">Paid</span></td>
+              <td><span class="status-badge status-delivered">Delivered</span></td>
+              <td>2025-10-24</td>
+              <td>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderModal" onclick="viewOrder('Neha Verma')">View</button>
+                <button class="btn btn-sm btn-secondary" disabled>Delivered</button>
+                <button class="btn btn-sm btn-danger">Cancel</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" id="orderModalLabel">Order Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <h6>Customer Information</h6>
+          <p><strong>Name:</strong> <span id="custName">---</span></p>
+          <p><strong>Phone:</strong> +91 9876543210</p>
+          <p><strong>Address:</strong> 123, Baker Street, Mumbai</p>
+          <hr>
+          <h6>Ordered Items</h6>
+          <ul>
+            <li>Chocolate Cake ×1 — ₹250</li>
+            <li>Macaron Box ×2 — ₹200</li>
+          </ul>
+          <p><strong>Delivery Method:</strong> Home Delivery</p>
+          <p><strong>Notes:</strong> Please deliver before 7 PM.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-success">Mark as Delivered</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+
+    function viewOrder(name) {
+      document.getElementById('custName').textContent = name;
+    }
+  </script>
+</body>
+</html>
