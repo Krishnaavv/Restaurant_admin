@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CACAOTÉ | Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #faf8f6;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background-color: #547792;
+      color: white;
+      padding: 20px;
+      position: fixed;
+      width: 230px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      color: white;
+      display: block;
+      text-decoration: none;
+      padding: 10px 15px;
+      margin: 6px 0;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #94B4C1;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease;
+    }
+
+    .navbar {
+      background-color: #fff3f2;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      background-color: white;
+    }
+
+    .card h5,
+    .card h6 {
+      color: #547792;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+    }
+
+    .btn-outline-primary {
+      border-color: #547792;
+      color: #547792;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #547792;
+      color: white;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: #213448;
+      color: white;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 200px;
+      }
+      .main-content {
+        margin-left: 210px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 0;
+        width: 230px;
+        height: 100%;
+        z-index: 1050;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+
+      .toggle-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .card p.display-6 {
+        font-size: 1.8rem;
+      }
+
+      .table thead {
+        display: none;
+      }
+
+      .table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 10px;
+      }
+
+      .table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h3>CACAOTÉ</h3>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="Order.html">Orders</a>
+    <a href="Customers.html">Customers</a>
+    <a href="Report.html">Reports</a>
+    <a href="Settings.html">Settings</a>
+    <a href="logout.html" class="text-danger">Logout</a>
+  </div>
+
+  <!-- Toggle Button for Mobile -->
+  <nav class="navbar navbar-light shadow-sm d-md-none px-3">
+    <button class="btn btn-dark toggle-btn" id="toggleBtn">☰ Menu</button>
+    <span class="fw-bold">CACAOTÉ Admin</span>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2 class="fw-bold mb-4 text-brown">Admin Dashboard</h2>
+
+    <!-- Dashboard Summary Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="card p-4 text-center">
+          <h5>Total Sales</h5>
+          <p class="display-6 fw-bold text-success">₹32,450</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="card p-4 text-center">
+          <h5>Total Orders</h5>
+          <p class="display-6 fw-bold text-primary">256</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="card p-4 text-center">
+          <h5>Total Customers</h5>
+          <p class="display-6 fw-bold text-warning">180</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h4 class="fw-bold text-brown mb-2">Recent Orders</h4>
+        <button class="btn btn-dark">View All</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead style="background-color:#f3e9e7;">
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Order ID">#1012</td>
+              <td data-label="Customer">Riya Sharma</td>
+              <td data-label="Total">₹450</td>
+              <td data-label="Status"><span class="badge bg-success">Delivered</span></td>
+              <td data-label="Date">27 Oct 2025</td>
+            </tr>
+            <tr>
+              <td data-label="Order ID">#1013</td>
+              <td data-label="Customer">Arjun Patel</td>
+              <td data-label="Total">₹380</td>
+              <td data-label="Status"><span class="badge bg-warning text-dark">Pending</span></td>
+              <td data-label="Date">26 Oct 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Menu Management Section -->
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h4 class="fw-bold text-brown mb-2">Menu Management</h4>
+        <button class="btn btn-dark mb-2">+ Add New Item</button>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+          <div class="card p-3 bg-light">
+            <h6>Chocolate Croissant</h6>
+            <p>₹150 | Available</p>
+            <button class="btn btn-sm btn-outline-primary">Edit</button>
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12">
+          <div class="card p-3 bg-light">
+            <h6>French Toast</h6>
+            <p>₹180 | Out of Stock</p>
+            <button class="btn btn-sm btn-outline-primary">Edit</button>
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
